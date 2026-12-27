@@ -1,6 +1,6 @@
 # System Core (`com.android.systemcore`)
 
-An Android LSPosed/Xposed security testing module with an on-device APK analyzer and configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
+An Android LSPosed/Xposed security testing module featuring an **on-device AI Bypass Agent** (offline APK/DEX protection scanner and smart profile recommender) alongside configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
 
 > **Intended Use**: Designed for authorized mobile application security testing, penetration testing, and research on your own rooted test devices.
 
@@ -20,7 +20,9 @@ An Android LSPosed/Xposed security testing module with an on-device APK analyzer
   - **Dual-Mode Play Integrity**: Configurable **Play Store first** (`RASP_INTEGRITY_PLAYSTORE`) and **Local Fallback** (`RASP_INTEGRITY_FALLBACK`) switches.
   - **Anti-Debug & Secure Window**: Bypasses `Debug.isDebuggerConnected()`, `FLAG_SECURE`, and scrubs Xposed/LSPosed frames from stack traces.
 - **On-Device AI Bypass Agent (`AgentActivity`)**:
-  - Scans target APKs and split APKs offline (`AppAnalyzer`, `ProtectionDetector`) and recommends optimal bypass settings (`AgentBrain`, `AgentKnowledge`, `OfflineAIAssistant`).
+  - **Offline APK & Split-APK Scanner (`AppAnalyzer`)**: Inspects `base.apk` and split APKs (`classes*.dex`, `AndroidManifest.xml`, and native `.so` libraries) directly on-device with no cloud upload.
+  - **Protection Fingerprinting (`ProtectionDetector`)**: Automatically identifies SSL pinning libraries, root/tamper detectors, and RASP SDKs embedded in the target app.
+  - **Smart Bypass Recommendation (`AgentBrain`, `AgentKnowledge`, `OfflineAIAssistant`)**: Maps detected protections to tailored per-app bypass profiles (**SSL**, **Root**, **RASP**, **Smart**, and Play Integrity modes) and applies them in one tap.
 
 ---
 
