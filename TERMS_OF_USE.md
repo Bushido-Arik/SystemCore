@@ -20,7 +20,7 @@ You agree **not** to use System Core to:
 - Repackage, bundle, or distribute the software for malicious purposes.
 
 ## 4. No Warranty & Limitation of Liability
-System Core is provided **"AS IS"**, without warranty of any kind, express or implied, under the [MIT License](LICENSE). To the maximum extent permitted by law, the author (**Hariharan**) shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use or misuse of this software.
+System Core is provided **"AS IS"**, without warranty of any kind, express or implied, under the [MIT License](LICENSE). To the maximum extent permitted by law, the author shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use or misuse of this software.
 
 ## 5. Related Policy
 See [SECURITY.md](SECURITY.md) for the Security Policy and vulnerability reporting guidelines.
