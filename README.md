@@ -15,8 +15,8 @@ An Android LSPosed/Xposed security testing module featuring an **on-device AI By
   - Rolling-XOR obfuscated indicators (`StealthVault`).
   - Hooks `File`, `Os` syscalls, `PackageManager` (including API 33+ `PackageInfoFlags`/`ApplicationInfoFlags`), `Runtime.exec` & `ProcessBuilder`, `/proc/mounts` scrubbing, `Build` & system properties, `RootBeer`, `JailMonkeyModule`, mock location, and VPN transport checks.
 - **RASP & Integrity Bypass (`RASPBypass`)**:
-  - **BinderProxy AIDL Interception**: R8-independent `BinderProxy.transact` hook for isolated-process root/integrity services (`IIsolatedService`, `IDeviceStateService`, `IRootCheck`, `AppSealing`).
-  - **Multi-SDK Coverage**: Protectt.ai, Talsec FreeRASP, Promon SHIELD, Verimatrix, Arxan/Digital.ai, OneSpan, Zimperium, PairIP, LIAPP/AppSealing/SecShell, FortyTwoLabs, Approov, DexProtector, nProtect/AppGuard, and DataDome.
+  - **BinderProxy AIDL Interception**: R8-independent `BinderProxy.transact` hook for isolated-process root and integrity services.
+  - **Runtime RASP Protection Hooks**: Neutralizes anti-tamper, anti-hooking, and integrity callbacks across commercial and custom RASP protections.
   - **Dual-Mode Play Integrity**: Configurable **Play Store first** (`RASP_INTEGRITY_PLAYSTORE`) and **Local Fallback** (`RASP_INTEGRITY_FALLBACK`) switches.
   - **Anti-Debug & Secure Window**: Bypasses `Debug.isDebuggerConnected()`, `FLAG_SECURE`, and scrubs Xposed/LSPosed frames from stack traces.
 - **On-Device AI Bypass Agent (`AgentActivity`)**:
@@ -128,7 +128,7 @@ flowchart TB
     subgraph Target["Target App Process (LSPosed / Xposed)"]
         ME[ModuleEntry] --> SSL[SSLBypass<br/>TrustManager · OkHttp3 · WebView]
         ME --> ROOT[RootBypass + StealthVault<br/>Os/File · PM · Runtime · RootBeer · JailMonkey]
-        ME --> RASP[RASPBypass + SafeHook<br/>BinderProxy AIDL · Protectt.ai · FreeRASP · PlayIntegrity]
+        ME --> RASP[RASPBypass + SafeHook<br/>BinderProxy AIDL · Anti-Tamper · PlayIntegrity]
     end
 ```
 
