@@ -2,7 +2,7 @@
 
 ## Authorized & Ethical Use Only
 
-**System Core** (`com.android.systemcore`) is developed and maintained by **Hariharan** strictly for **authorized security testing, educational research, and defensive mobile application analysis**.
+**System Core** (`com.android.systemcore`) is developed and maintained strictly for **authorized security testing, educational research, and defensive mobile application analysis**.
 
 You may use this software **only** under the following conditions:
 - **Owned Devices & Environments**: On test devices and emulators that you own and control.
