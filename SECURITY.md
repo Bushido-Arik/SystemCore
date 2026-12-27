@@ -20,7 +20,7 @@ You must **not** use System Core for:
 
 If you discover a security vulnerability in System Core itself (for example, in `ConfigProvider`, IPC handling, or APK parsing):
 1. **Do not** open a public issue with exploit details.
-2. Report it privately to the maintainer (**Hariharan**) via GitHub Private Vulnerability Reporting or direct maintainer contact on the repository.
+2. Report it privately to the maintainer via GitHub Private Vulnerability Reporting or direct maintainer contact on the repository.
 3. Include steps to reproduce and the affected component so it can be patched promptly.
 
 ## Disclaimer
