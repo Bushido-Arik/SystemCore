@@ -2,7 +2,7 @@
 
 An Android **Xposed-compatible** security testing module (**LSPosed**, **Vector**, **EdXposed**, **LSPatch**, and similar frameworks) featuring an **on-device AI Bypass Agent** (offline APK/DEX protection scanner and smart profile recommender) alongside configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
 
-> **Intended Use**: Designed for authorized mobile application security testing, penetration testing, and research on your own rooted test devices.
+> **Intended Use**: Designed strictly for authorized mobile application security testing, penetration testing with permission, and good-faith research on your own test devices. See [SECURITY.md](SECURITY.md) for the full responsible-use policy.
 
 ---
 
