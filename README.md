@@ -1,6 +1,6 @@
 # System Core (`com.android.systemcore`)
 
-An Android LSPosed/Xposed security testing module featuring an **on-device AI Bypass Agent** (offline APK/DEX protection scanner and smart profile recommender) alongside configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
+An Android **Xposed-compatible** security testing module (**LSPosed**, **Vector**, **EdXposed**, **LSPatch**, and similar frameworks) featuring an **on-device AI Bypass Agent** (offline APK/DEX protection scanner and smart profile recommender) alongside configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
 
 > **Intended Use**: Designed for authorized mobile application security testing, penetration testing, and research on your own rooted test devices.
 
@@ -29,10 +29,10 @@ An Android LSPosed/Xposed security testing module featuring an **on-device AI By
 ## Requirements
 
 ### Device Requirements
-- Rooted Android device (Android 5.0+ / API 21+, tested on Android 14 / API 34).
-- **Magisk** (with Zygisk enabled) or **KernelSU**.
-- **LSPosed** (v1.9+ / API 93+).
-- *(Optional for Play Integrity)* **PlayIntegrityFix** + **TrickyStore** with valid keybox, and target app **excluded** from Magisk DenyList if LSPosed hooks are injected into it.
+- Rooted Android device (Android 5.0+ / API 21+, tested on Android 14 / API 34) — or non-root via **LSPatch**.
+- **Magisk** (Zygisk), **KernelSU**, or **APatch**.
+- **LSPosed**, **Vector** (LSPosed fork), **EdXposed**, **LSPatch**, or any Xposed API 93+ compatible framework.
+- *(Optional for Play Integrity)* **PlayIntegrityFix** + **TrickyStore** with valid keybox, and target app **excluded** from DenyList/Zygisk hide lists when hooking via LSPosed/Vector.
 
 ### Build Requirements (macOS / Linux)
 - **JDK 11+** (e.g., Android Studio JBR or OpenJDK 11+).
@@ -72,7 +72,7 @@ SystemCore/
    ```bash
    adb install -r --no-incremental System_Core_1.0.apk
    ```
-2. Open **LSPosed Manager** → **Modules** → Enable **System Core**.
+2. Open **LSPosed / Vector Manager** (or your Xposed-compatible manager) → **Modules** → Enable **System Core**.
 3. Select your target app(s) in the module scope (and optionally `com.android.vending` / `com.google.android.gms` if using Play Integrity unblocking).
 4. Open **System Core** on the device, select your target app, and enable the desired toggles (**SSL**, **Root**, **RASP**, **Smart**), or run **AI Bypass Agent** to auto-configure.
 5. Force-stop and relaunch the target app.
@@ -125,7 +125,7 @@ flowchart TB
 
     CP -->|Cross-process config & hook telemetry| ME
 
-    subgraph Target["Target App Process (LSPosed / Xposed)"]
+    subgraph Target["Target App Process (LSPosed / Vector / Xposed)"]
         ME[ModuleEntry] --> SSL[SSLBypass<br/>TrustManager · OkHttp3 · WebView]
         ME --> ROOT[RootBypass + StealthVault<br/>Os/File · PM · Runtime · RootBeer · JailMonkey]
         ME --> RASP[RASPBypass + SafeHook<br/>BinderProxy AIDL · Anti-Tamper · PlayIntegrity]
