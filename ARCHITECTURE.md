@@ -72,8 +72,8 @@
 
 ### 4. RASP & Integrity Bypass (`rasp/`)
 - **`RASPBypass`**:
-  - **BinderProxy AIDL Interception**: Hooks `android.os.BinderProxy.transact` to inspect interface descriptors for `ai.protectt.app.security.IIsolatedService`, `IDeviceStateService`, and other non-system `*IIsolatedService*` / `*IRootCheck*` / `*AppSealing*` services.
-  - **SDK-Specific Hooks**: Supports Protectt.ai (`SelinuxProbeBridge`, `NativeInteractor`, `VulnerabilityModel`), Talsec FreeRASP (`ThreatListener` callback neutralization), Promon SHIELD, Verimatrix, Arxan/Digital.ai, OneSpan, Zimperium, PairIP, LIAPP/AppSealing/SecShell, FortyTwoLabs, Approov, DexProtector, nProtect/AppGuard, and DataDome.
+  - **BinderProxy AIDL Interception**: Hooks `android.os.BinderProxy.transact` to inspect isolated-process and root/integrity AIDL interfaces.
+  - **Runtime RASP & Tamper Hooks**: Generic and heuristic hooks for runtime tamper detection, anti-hooking callbacks, native probe bridges, and isolated-service checks.
   - **Play Integrity Dual-Mode**: `RASP_INTEGRITY_PLAYSTORE` and `RASP_INTEGRITY_FALLBACK` allow using the native Play Store service when available with configurable local fallback.
   - **Debugger & Screenshot Flags**: Hooks `Debug.isDebuggerConnected()`, `Debug.waitingForDebugger()`, `Window.setFlags(FLAG_SECURE)`, and stack-trace scrubbing.
 
