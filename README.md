@@ -111,4 +111,23 @@ cp build/res_pkg.apk build/unsigned_new.apk
 
 ## Architecture
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component diagram and module breakdown.
+![System Core Architecture](docs/architecture.gif)
+
+```mermaid
+flowchart TB
+    subgraph UI["com.android.systemcore (Module App)"]
+        MA[MainActivity] --> CM[ConfigManager]
+        AA[AI Bypass Agent<br/>AppAnalyzer · ProtectionDetector · AgentBrain] --> CM
+        CM --> CP[ConfigProvider<br/>com.android.systemcore.provider]
+    end
+
+    CP -->|Cross-process config & hook telemetry| ME
+
+    subgraph Target["Target App Process (LSPosed / Xposed)"]
+        ME[ModuleEntry] --> SSL[SSLBypass<br/>TrustManager · OkHttp3 · WebView]
+        ME --> ROOT[RootBypass + StealthVault<br/>Os/File · PM · Runtime · RootBeer · JailMonkey]
+        ME --> RASP[RASPBypass + SafeHook<br/>BinderProxy AIDL · Protectt.ai · FreeRASP · PlayIntegrity]
+    end
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component breakdown.
