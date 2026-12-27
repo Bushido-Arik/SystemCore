@@ -1,0 +1,15 @@
+# Build intermediates
+build/classes/
+build/dex/
+build/stubs/
+build/aligned.apk
+build/unsigned_new.apk
+
+# Old test artifacts
+System_Core_1.1_fixed.apk
+System_Core_1.1_fixed.apk.idsig
+
+# macOS & IDE
+.DS_Store
+*.iml
+.idea/

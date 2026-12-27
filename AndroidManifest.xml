@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" android:versionCode="1" android:versionName="1.0" package="com.android.systemcore" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <application android:allowBackup="false" android:debuggable="true" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="System Core" android:supportsRtl="true">
+        <activity android:exported="true" android:label="System Core" android:name="com.android.systemcore.MainActivity" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:label="AI Bypass Agent" android:name="com.android.systemcore.agent.AgentActivity" android:parentActivityName="com.android.systemcore.MainActivity" android:screenOrientation="portrait"/>
+        <provider android:authorities="com.android.systemcore.provider" android:exported="true" android:name="com.android.systemcore.ConfigProvider"/>
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposedsharedprefs" android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="SSL/Root/RASP bypass for security testing"/>
+        <meta-data android:name="xposedminversion" android:value="93"/>
+    </application>
+</manifest>

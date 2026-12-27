@@ -1,0 +1,114 @@
+# System Core (`com.android.systemcore`)
+
+An Android LSPosed/Xposed security testing module with an on-device APK analyzer and configurable **SSL Pinning**, **Root/Environment**, and **RASP** bypass engines.
+
+> **Intended Use**: Designed for authorized mobile application security testing, penetration testing, and research on your own rooted test devices.
+
+---
+
+## Features
+
+- **Per-App Toggle Control**: Independently enable/disable **SSL**, **Root**, **RASP**, and **Smart** hooks per target package from `MainActivity`.
+- **SSL Pinning Bypass (`SSLBypass`)**:
+  - Java/Android `TrustManagerImpl`, `SSLContext`, `HostnameVerifier`, Conscrypt, OkHttp3 `CertificatePinner`, `WebViewClient`, and `getAcceptedIssuers()` CA filtering.
+- **Root & Environment Bypass (`RootBypass`)**:
+  - Rolling-XOR obfuscated indicators (`StealthVault`).
+  - Hooks `File`, `Os` syscalls, `PackageManager` (including API 33+ `PackageInfoFlags`/`ApplicationInfoFlags`), `Runtime.exec` & `ProcessBuilder`, `/proc/mounts` scrubbing, `Build` & system properties, `RootBeer`, `JailMonkeyModule`, mock location, and VPN transport checks.
+- **RASP & Integrity Bypass (`RASPBypass`)**:
+  - **BinderProxy AIDL Interception**: R8-independent `BinderProxy.transact` hook for isolated-process root/integrity services (`IIsolatedService`, `IDeviceStateService`, `IRootCheck`, `AppSealing`).
+  - **Multi-SDK Coverage**: Protectt.ai, Talsec FreeRASP, Promon SHIELD, Verimatrix, Arxan/Digital.ai, OneSpan, Zimperium, PairIP, LIAPP/AppSealing/SecShell, FortyTwoLabs, Approov, DexProtector, nProtect/AppGuard, and DataDome.
+  - **Dual-Mode Play Integrity**: Configurable **Play Store first** (`RASP_INTEGRITY_PLAYSTORE`) and **Local Fallback** (`RASP_INTEGRITY_FALLBACK`) switches.
+  - **Anti-Debug & Secure Window**: Bypasses `Debug.isDebuggerConnected()`, `FLAG_SECURE`, and scrubs Xposed/LSPosed frames from stack traces.
+- **On-Device AI Bypass Agent (`AgentActivity`)**:
+  - Scans target APKs and split APKs offline (`AppAnalyzer`, `ProtectionDetector`) and recommends optimal bypass settings (`AgentBrain`, `AgentKnowledge`, `OfflineAIAssistant`).
+
+---
+
+## Requirements
+
+### Device Requirements
+- Rooted Android device (Android 5.0+ / API 21+, tested on Android 14 / API 34).
+- **Magisk** (with Zygisk enabled) or **KernelSU**.
+- **LSPosed** (v1.9+ / API 93+).
+- *(Optional for Play Integrity)* **PlayIntegrityFix** + **TrickyStore** with valid keybox, and target app **excluded** from Magisk DenyList if LSPosed hooks are injected into it.
+
+### Build Requirements (macOS / Linux)
+- **JDK 11+** (e.g., Android Studio JBR or OpenJDK 11+).
+- **Android SDK** (`platforms/android-34/android.jar` and `build-tools/36.0.0` for `d8`, `zipalign`, `apksigner`, `aapt2`).
+- `zip` and `adb` (for device deployment).
+
+---
+
+## Project Structure
+
+```
+SystemCore/
+├── AndroidManifest.xml
+├── ARCHITECTURE.md
+├── README.md
+├── System_Core_1.0.apk          # Pre-built signed APK (debug keystore)
+├── assets/
+├── res/                         # Android resources & launcher icons
+├── stubs/                       # Compile-time Xposed API stubs
+└── src/com/android/systemcore/
+    ├── ConfigManager.java
+    ├── ConfigProvider.java
+    ├── MainActivity.java
+    ├── agent/                   # Offline APK analyzer & AI assistant
+    ├── hooks/                   # ModuleEntry & SafeHook
+    ├── rasp/                    # RASPBypass
+    ├── root/                    # RootBypass & StealthVault
+    └── ssl/                     # SSLBypass
+```
+
+---
+
+## Setup & Installation
+
+### Option A: Install Pre-Built APK
+1. Install `System_Core_1.0.apk` on your rooted device:
+   ```bash
+   adb install -r --no-incremental System_Core_1.0.apk
+   ```
+2. Open **LSPosed Manager** → **Modules** → Enable **System Core**.
+3. Select your target app(s) in the module scope (and optionally `com.android.vending` / `com.google.android.gms` if using Play Integrity unblocking).
+4. Open **System Core** on the device, select your target app, and enable the desired toggles (**SSL**, **Root**, **RASP**, **Smart**), or run **AI Bypass Agent** to auto-configure.
+5. Force-stop and relaunch the target app.
+
+### Option B: Build from Source
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+rm -rf build/classes build/dex && mkdir -p build/classes build/dex
+find stubs -name '*.java' > /tmp/sc_stubs.txt
+find src -name '*.java' > /tmp/sc_srcs.txt
+
+javac --release 11 -Xlint:deprecation -Xlint:unchecked \
+  -cp "$ANDROID_HOME/platforms/android-34/android.jar" \
+  -d build/stubs @/tmp/sc_stubs.txt
+
+javac --release 11 -Xlint:deprecation -Xlint:unchecked \
+  -cp "$ANDROID_HOME/platforms/android-34/android.jar:build/stubs" \
+  -d build/classes @/tmp/sc_srcs.txt
+
+"$ANDROID_HOME/build-tools/36.0.0/d8" \
+  --lib "$ANDROID_HOME/platforms/android-34/android.jar" \
+  --output build/dex $(find build/classes -name '*.class')
+
+cp build/res_pkg.apk build/unsigned_new.apk
+(cd build/dex && zip -u ../unsigned_new.apk classes.dex)
+
+"$ANDROID_HOME/build-tools/36.0.0/zipalign" -f 4 build/unsigned_new.apk build/aligned.apk
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+  --ks build/debug.keystore --ks-pass pass:android --key-pass pass:android \
+  --out System_Core_1.0.apk build/aligned.apk
+
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs System_Core_1.0.apk
+```
+
+---
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component diagram and module breakdown.
