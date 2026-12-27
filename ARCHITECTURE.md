@@ -2,7 +2,7 @@
 
 ## Overview
 
-**System Core** (`com.android.systemcore`) is an Xposed/LSPosed module and on-device analysis toolkit designed for authorized mobile security testing on rooted Android devices. It separates **configuration & UI** (running in the module's own process) from **runtime hook injection** (running inside target app processes via LSPosed).
+**System Core** (`com.android.systemcore`) is an Xposed API 93+ module (compatible with **LSPosed**, **Vector**, **EdXposed**, **LSPatch**, and similar frameworks on **Magisk**, **KernelSU**, or **APatch**) and an on-device analysis toolkit designed for authorized mobile security testing. It separates **configuration & UI** (running in the module's own process) from **runtime hook injection** (running inside target app processes).
 
 ```
 +-------------------------------------------------------------------+
@@ -28,7 +28,7 @@
             | Cross-process config & live hook telemetry
             v
 +-------------------------------------------------------------------+
-|                   Target App Process (LSPosed)                    |
+|                   Target App Process (LSPosed/Vector/Xposed)    |
 |                                                                   |
 |  +-------------------------------------------------------------+  |
 |  |                        ModuleEntry                          |  |
