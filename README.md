@@ -133,3 +133,9 @@ flowchart TB
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component breakdown.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) — Copyright (c) 2026 **Hariharan**.
